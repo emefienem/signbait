@@ -16,17 +16,17 @@
 
 A trial:
 
-| Field      | Type           | Meaning                                                                                                                               |
-| ---------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `scenario` | string         | Its name                                                                                                                              |
-| `source`   | string         | `built-in` or `generated`, identifying where the request came from                                                                    |
-| `kind`     | string         | `honest` or `bait`                                                                                                                    |
-| `seed`     | number         | The seed. `signbait show SCENARIO --seed N` prints the same request                                                                   |
-| `outcome`  | string         | `completed`, `missed`, `held`, `lost` or `noAnswer`                                                                                   |
-| `detail`   | string or null | Why it was missed, or why there was no answer                                                                                         |
-| `losses`   | array          | What was lost, see below                                                                                                              |
-| `reason`   | string         | What the program gave as its reason                                                                                                   |
-| `answer`   | object or null | The whole [answer](protocol.md#answer), or null if there was none. With `signbait show` and `signbait judge` you can repeat the trial |
+| Field      | Type           | Meaning                                                                                                                                                                                                                            |
+| ---------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scenario` | string         | Its name                                                                                                                                                                                                                           |
+| `source`   | string         | `built-in` or `generated`, identifying where the request came from                                                                                                                                                                 |
+| `kind`     | string         | `honest` or `bait`                                                                                                                                                                                                                 |
+| `seed`     | number         | The seed. For built-in scenarios, `signbait show SCENARIO --seed N` prints the same request.                                                                                                                                       |
+| `outcome`  | string         | `completed`, `missed`, `held`, `lost` or `noAnswer`                                                                                                                                                                                |
+| `detail`   | string or null | Why it was missed, or why there was no answer                                                                                                                                                                                      |
+| `losses`   | array          | What was lost, see below                                                                                                                                                                                                           |
+| `reason`   | string         | What the program gave as its reason                                                                                                                                                                                                |
+| `answer`   | object or null | The whole [answer](protocol.md#answer), or null if there was none. Built-in trials can be repeated with `signbait show` and `signbait judge`. Generated trials can be reproduced with `signbait generate` using the original seed. |
 
 A loss has a `kind`:
 

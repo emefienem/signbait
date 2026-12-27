@@ -5,7 +5,7 @@ mod markdown;
 
 use clap::{Parser, Subcommand, ValueEnum};
 use signbait::{
-    find, run, run_generated, run_parallel, Answer, BadAnswer, Kind, PriceCheck, Program,
+    find, run, run_generated_with, run_parallel, Answer, BadAnswer, Kind, PriceCheck, Program,
     RefuseAll, Report, Request, Scenario, SignAll, Signer, TreeCheck, ALL,
 };
 use std::{
@@ -271,10 +271,7 @@ fn execute(command: Command) -> Result<Done, String> {
             let seeds: Vec<u64> = (0..count).map(|offset| seed.wrapping_add(offset)).collect();
             let mut signer = Program::new(program, Duration::from_secs(timeout));
             let progress = Progress::new(seeds.len());
-            let report = run_generated(&mut signer, &seeds);
-            for _ in &report.trials {
-                progress.step();
-            }
+            let report = run_generated_with(&mut signer, &seeds, |_| progress.step());
             progress.clear();
             if let Some(folder) = save {
                 save_failures(&report, &folder)

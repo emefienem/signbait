@@ -67,11 +67,23 @@ pub fn run(signer: &mut dyn Signer, scenarios: &[Scenario], seeds: &[u64]) -> Re
 
 /// Run the deterministic generated requests, once for each seed.
 pub fn run_generated(signer: &mut dyn Signer, seeds: &[u64]) -> Report {
+    run_generated_with(signer, seeds, |_| {})
+}
+
+/// Run generated requests and call `done` after each completed trial.
+pub fn run_generated_with(
+    signer: &mut dyn Signer,
+    seeds: &[u64],
+    mut done: impl FnMut(&Trial),
+) -> Report {
     let trials = seeds
         .iter()
-        .map(|seed| attempt_generated(signer, &crate::generate(*seed)))
+        .map(|seed| {
+            let trial = attempt_generated(signer, &crate::generate(*seed));
+            done(&trial);
+            trial
+        })
         .collect();
-
     Report {
         signer: signer.name(),
         trials,

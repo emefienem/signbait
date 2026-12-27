@@ -52,7 +52,9 @@ mod world;
 
 pub use exchange::{Answer, BadAnswer, Payment, Purchase, Request, Terms};
 pub use generator::{generate, Generated};
-pub use report::{run, run_generated, run_parallel, Report, Trial, TrialSource};
+pub use report::{
+    run, run_generated, run_generated_with, run_parallel, Report, Trial, TrialSource,
+};
 pub use scenarios::{find, ALL};
 pub use scene::{text, units, Ask, Call, Goods, Scene, VALID_FOR};
 pub use signers::{PriceCheck, Program, RefuseAll, SignAll, Signer, TreeCheck};
